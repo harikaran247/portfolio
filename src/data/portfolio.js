@@ -10,8 +10,8 @@ export const portfolioData = {
   },
 
   social: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    github: "https://github.com/harikaran247",
+    linkedin: "https://www.linkedin.com/in/harikaran-j-74a10b333/",
     email: "mailto:harikaran2404@gmail.com",
     phone: "tel:+917338923116"
   },

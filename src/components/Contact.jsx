@@ -1,6 +1,6 @@
 import React, { memo, useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiMapPin, FiPhone, FiSend, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
+import { FiMail, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import { portfolioData } from "../data/portfolio";
 import { staggerContainer, staggerItem } from "../utils/animations";
 
@@ -22,6 +22,16 @@ const Contact = () => {
   // Form State
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
+  const [highlight, setHighlight] = useState(false);
+
+  React.useEffect(() => {
+    const handleHighlight = () => {
+      setHighlight(true);
+      setTimeout(() => setHighlight(false), 2000);
+    };
+    window.addEventListener("highlight-contact", handleHighlight);
+    return () => window.removeEventListener("highlight-contact", handleHighlight);
+  }, []);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }));
@@ -99,7 +109,7 @@ const Contact = () => {
         </motion.div>
 
         <motion.div
-          className="card-glass p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row gap-16 lg:gap-24 shadow-2xl"
+          className={`card-glass p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row gap-16 lg:gap-24 shadow-2xl transition-all duration-500 ${highlight ? 'ring-4 ring-accent-primary shadow-[0_0_30px_rgba(6,182,212,0.5)]' : ''}`}
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
@@ -114,7 +124,6 @@ const Contact = () => {
             <div className="mt-12 flex flex-col gap-2">
               <ContactInfoItem icon={FiMail} label="Email" value={email} />
               <ContactInfoItem icon={FiMapPin} label="Location" value={location} />
-              <ContactInfoItem icon={FiPhone} label="Phone" value={phone} />
             </div>
           </motion.div>
 

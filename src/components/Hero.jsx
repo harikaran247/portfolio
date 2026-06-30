@@ -131,8 +131,7 @@ const Hero = ({ scrollToSection }) => {
 
               <a
                 href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Harikaran_Resume.pdf"
                 className="btn-secondary group flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border border-accent-primary/50 text-accent-primary hover:bg-accent-primary/10 transition-all duration-300 hover:-translate-y-1"
               >
                 <FiDownload className="group-hover:-translate-y-1 transition-transform" />

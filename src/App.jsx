@@ -56,7 +56,7 @@ function App() {
       {currentView === "home" ? (
         <>
           <SideNav scrollToSection={scrollToSection} />
-          <SocialRail />
+          <SocialRail scrollToSection={scrollToSection} />
           
           {/* Main content wrapper with padding for side rails on larger screens */}
           <main className="relative z-10 md:pl-48 lg:pr-24 transition-all duration-300">

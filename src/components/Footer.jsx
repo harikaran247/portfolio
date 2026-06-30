@@ -1,6 +1,6 @@
 import React, { useEffect, useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowUp, FiGithub, FiLinkedin, FiMail, FiPhone, FiChevronRight } from "react-icons/fi";
+import { FiArrowUp, FiGithub, FiLinkedin, FiMail, FiChevronRight } from "react-icons/fi";
 import { portfolioData } from "../data/portfolio";
 import useIsMobile from "../hooks/useIsMobile";
 
@@ -119,11 +119,6 @@ const Footer = ({ scrollToSection }) => {
                     <FiChevronRight className="w-4 h-4" /> LinkedIn
                   </a>
                 </li>
-                <li>
-                  <a href={portfolioData.codingProfiles?.leetcode?.url || "#"} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent-primary transition-colors flex items-center gap-2">
-                    <FiChevronRight className="w-4 h-4" /> LeetCode
-                  </a>
-                </li>
               </ul>
             </motion.div>
 
@@ -152,18 +147,18 @@ const Footer = ({ scrollToSection }) => {
                 >
                   <FiLinkedin className="w-5 h-5" />
                 </a>
-                <a
-                  href={portfolioData.social.email}
-                  className="p-2 rounded-lg bg-glass-dark border border-white/10 hover:border-accent-primary text-gray-400 hover:text-accent-primary transition-all duration-300"
+                <button
+                  onClick={() => {
+                    if (scrollToSection) {
+                      scrollToSection("contact");
+                      window.dispatchEvent(new CustomEvent("highlight-contact"));
+                    }
+                  }}
+                  className="p-2 rounded-lg bg-glass-dark border border-white/10 hover:border-accent-primary text-gray-400 hover:text-accent-primary transition-all duration-300 outline-none"
+                  title="Contact"
                 >
                   <FiMail className="w-5 h-5" />
-                </a>
-                <a
-                  href={portfolioData.social.phone}
-                  className="p-2 rounded-lg bg-glass-dark border border-white/10 hover:border-accent-primary text-gray-400 hover:text-accent-primary transition-all duration-300"
-                >
-                  <FiPhone className="w-5 h-5" />
-                </a>
+                </button>
               </div>
             </motion.div>
           </div>
